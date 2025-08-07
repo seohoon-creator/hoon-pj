@@ -1,0 +1,477 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: white;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.left-panel, .right-panel {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.input-section h2, .left-panel h3, .right-panel h3 {
+    color: #4a5568;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+}
+
+.equation-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+#reactionInput {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+#reactionInput:focus {
+    outline: none;
+    border-color: #4299e1;
+}
+
+button {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #4299e1, #3182ce);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(66, 153, 225, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.balanced-equation {
+    background: #f7fafc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #4299e1;
+}
+
+#balancedResult {
+    font-family: 'Courier New', monospace;
+    font-size: 18px;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.mole-inputs {
+    margin-bottom: 15px;
+}
+
+.reactant-input {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 10px;
+    background: #f7fafc;
+    border-radius: 6px;
+}
+
+.reactant-input label {
+    flex: 1;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+.reactant-input input {
+    width: 100px;
+    padding: 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+}
+
+.condition-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.condition-inputs label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.condition-inputs input {
+    width: 100px;
+    padding: 8px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+}
+
+.lab-interface {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.lab-equipment {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.beaker {
+    position: relative;
+    width: 80px;
+    height: 120px;
+    border: 3px solid #4a5568;
+    border-top: none;
+    border-radius: 0 0 40px 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.3));
+}
+
+.liquid {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60%;
+    border-radius: 0 0 37px 37px;
+    transition: all 0.5s ease;
+}
+
+.reactant-liquid {
+    background: linear-gradient(to bottom, #ff6b6b, #ee5a52);
+    animation: bubble 2s infinite ease-in-out;
+}
+
+.product-liquid {
+    background: linear-gradient(to bottom, #4ecdc4, #44a08d);
+    animation: bubble 2.5s infinite ease-in-out;
+}
+
+@keyframes bubble {
+    0%, 100% { height: 60%; }
+    50% { height: 65%; }
+}
+
+.beaker-label {
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+.reaction-arrow {
+    font-size: 24px;
+    color: #4a5568;
+    align-self: center;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.thermometer {
+    position: relative;
+    width: 20px;
+    height: 150px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    margin: 20px auto;
+    border: 2px solid #4a5568;
+}
+
+.mercury {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(to top, #ff4757, #ff6b7a);
+    border-radius: 8px;
+    transition: height 0.5s ease;
+    height: 30%;
+}
+
+#tempDisplay {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.graph-section {
+    height: 350px;
+}
+
+#reactionChart {
+    max-width: 100%;
+    height: 300px !important;
+}
+
+.results-panel {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+#detailedResults {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.result-card {
+    background: #f7fafc;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #4299e1;
+}
+
+.result-card h4 {
+    color: #2d3748;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.result-table th, .result-table td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.result-table th {
+    background: #edf2f7;
+    font-weight: 600;
+    color: #4a5568;
+}
+
+/* 남은 반응물 카드 스타일 */
+.remaining-card {
+    background: linear-gradient(135deg, #f7fafc, #edf2f7);
+    border-left: 4px solid #e53e3e;
+}
+
+.remaining-details {
+    margin-bottom: 15px;
+}
+
+.remaining-item {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 3px solid #4299e1;
+}
+
+.remaining-item h5 {
+    color: #2d3748;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.remaining-info p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.limiting-reagent-info {
+    background: #fef5e7;
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 3px solid #f6ad55;
+}
+
+.limiting-reagent-info p {
+    margin: 5px 0;
+    font-weight: 600;
+}
+
+/* 아인슈타인 카드 스타일 */
+.einstein-card {
+    background: linear-gradient(135deg, #f7fafc, #e6fffa);
+    border-left: 4px solid #38b2ac;
+}
+
+.einstein-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.einstein-avatar {
+    font-size: 3rem;
+    margin-right: 15px;
+    animation: brain-pulse 2s infinite ease-in-out;
+}
+
+@keyframes brain-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.einstein-info h4 {
+    color: #2d3748;
+    margin-bottom: 5px;
+    font-size: 20px;
+}
+
+.einstein-title {
+    color: #718096;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.einstein-content {
+    display: grid;
+    gap: 20px;
+}
+
+.product-analysis {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.product-analysis h5 {
+    color: #2d3748;
+    margin-bottom: 15px;
+    font-size: 18px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+}
+
+.einstein-quote {
+    background: linear-gradient(135deg, #fef5e7, #fed7aa);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #f6ad55;
+}
+
+.einstein-quote p {
+    font-style: italic;
+    color: #744210;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.product-properties {
+    margin-bottom: 15px;
+}
+
+.product-properties h6 {
+    color: #4a5568;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.product-properties ul {
+    list-style: none;
+    padding: 0;
+}
+
+.product-properties li {
+    padding: 5px 0;
+    border-bottom: 1px solid #f7fafc;
+    font-size: 14px;
+}
+
+.product-properties li:last-child {
+    border-bottom: none;
+}
+
+.reaction-info {
+    background: #f7fafc;
+    padding: 12px;
+    border-radius: 6px;
+    border-left: 3px solid #4299e1;
+}
+
+.reaction-info p {
+    margin: 5px 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .equation-input {
+        flex-direction: column;
+    }
+    
+    .lab-equipment {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .reaction-arrow {
+        transform: rotate(90deg);
+    }
+}
